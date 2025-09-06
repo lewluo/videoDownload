@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>去水印下载工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2>请输入密码</h2>
+            <input type="password" id="passwordInput" placeholder="请输入密码">
+            <button id="loginBtn">确认</button>
+            <div id="authError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <div id="mainContent" class="main-container" style="display: none;">
+        <header>
+            <h1>去水印下载工具</h1>
+            <p class="subtitle">支持抖音、快手等平台视频下载</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-wrapper">
+                <textarea id="linkInput" placeholder="请粘贴分享链接，例如：
+4.89 03/24 cNJ:/ K@W.md 随意"搭讪"韩国美女... https://v.douyin.com/ZOqdo9qsYuY/ 复制此链接..."></textarea>
+                <button id="parseBtn" class="parse-btn">
+                    <span id="btnText">开始解析</span>
+                    <span id="loadingSpinner" class="spinner" style="display: none;"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="result-card">
+                <h3 id="videoTitle">视频标题</h3>
+                
+                <div class="preview-section">
+                    <div class="cover-preview">
+                        <h4>封面预览</h4>
+                        <img id="coverImage" src="" alt="封面预览">
+                    </div>
+                </div>
+
+                <div class="video-stats">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">作者</span>
+                            <span id="authorName" class="stat-value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">时长</span>
+                            <span id="videoDuration" class="stat-value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">点赞</span>
+                            <span id="likeCount" class="stat-value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">评论</span>
+                            <span id="commentCount" class="stat-value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-item">
+                        <label>视频地址：</label>
+                        <div class="link-wrapper">
+                            <input type="text" id="videoUrl" readonly>
+                            <button class="copy-btn" onclick="copyToClipboard('videoUrl')">复制</button>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <label>封面地址：</label>
+                        <div class="link-wrapper">
+                            <input type="text" id="coverUrl" readonly>
+                            <button class="copy-btn" onclick="copyToClipboard('coverUrl')">复制</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="download-section">
+                    <button id="downloadVideo" class="download-btn video-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        下载视频
+                    </button>
+                    <button id="downloadCover" class="download-btn cover-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        下载封面
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorSection" class="error-section" style="display: none;">
+            <div class="error-card">
+                <h3>解析失败</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
